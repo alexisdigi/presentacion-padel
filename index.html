@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A2527">
+<title>Oportunidad de inversión · Centro de pádel automatizado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A2527;--bg-2:#0C2C2E;--surface:#11383B;--surface-2:#15464A;
+    --line:#2B5658;--court:#43C5B0;--ink:#F3EEE3;--muted:#93AEAC;
+    --gold:#ECB24A;--gold-soft:rgba(236,178,74,.13);
+    --maxw:1100px;
+    --display:"Space Grotesk",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+    --body:"Inter",ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;width:100%}
+  section{position:relative;padding:72px 0}
+  .alt{background:var(--bg-2)}
+  .eyebrow{font-family:var(--display);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--court);font-weight:600;display:inline-flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--court);display:inline-block}
+  h1{font-family:var(--display);font-weight:700;line-height:1.04;letter-spacing:-.02em}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:16px 0 0}
+  h3{font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:-.01em}
+  p.lead{color:var(--muted);font-size:1.02rem;max-width:62ch;margin-top:16px}
+  .gold{color:var(--gold)}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* HERO */
+  .hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:88px 0 64px}
+  .hero-court{position:absolute;inset:0;opacity:.13;pointer-events:none}
+  .hero-glow{position:absolute;top:-30%;right:-12%;width:80vw;height:80vw;background:radial-gradient(circle,rgba(67,197,176,.18),transparent 62%);pointer-events:none}
+  .hero h1{font-size:clamp(2.3rem,10vw,5.7rem);margin:18px 0 0}
+  .hero h1 .gold{color:var(--gold)}
+  .hero .sub{color:var(--muted);font-size:clamp(1rem,4.4vw,1.22rem);max-width:56ch;margin-top:22px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:26px 34px;margin-top:38px}
+  .hero-meta .item .k{font-family:var(--display);font-size:clamp(1.5rem,6vw,1.85rem);font-weight:600}
+  .hero-meta .item .k.g{color:var(--gold)}
+  .hero-meta .item .l{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .scrollcue{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scrollcue span{width:1px;height:30px;background:linear-gradient(var(--court),transparent);animation:cue 2s ease-in-out infinite}
+  @keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* CARDS / GRID */
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative;overflow:hidden}
+  .card .big{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;line-height:1}
+  .card .cap{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+  .card .note{color:var(--muted);font-size:.92rem;margin-top:14px}
+  .card.accent{border-color:rgba(236,178,74,.4);background:linear-gradient(160deg,var(--surface),rgba(236,178,74,.06))}
+  .card.accent .big{color:var(--gold)}
+
+  /* FLOW */
+  .arrowflow{display:flex;align-items:center;justify-content:center;gap:12px;margin:32px 0 8px;font-family:var(--display);color:var(--muted);font-size:.92rem;letter-spacing:.02em;flex-wrap:wrap;text-align:center}
+  .arrowflow b{color:var(--ink);font-weight:600}
+  .arrowflow .ar{color:var(--court);font-size:1.2rem}
+  .courts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px;max-width:300px}
+  .court-svg{width:100%;height:auto;border-radius:7px}
+
+  /* FEATURES */
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+  .feat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .feat .ic{width:42px;height:42px;border-radius:11px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .feat .ic svg{width:22px;height:22px;stroke:var(--court);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .feat h3{margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:.92rem}
+  .feat.span2{grid-column:span 2;border-color:rgba(236,178,74,.35);background:linear-gradient(150deg,var(--surface),rgba(236,178,74,.05))}
+  .feat.span2 .ic{background:rgba(236,178,74,.18)}
+  .feat.span2 .ic svg{stroke:var(--gold)}
+
+  /* INVESTMENT */
+  .invbar{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+  .invbar .seg{padding:22px 24px;color:#06201f}
+  .invbar .seg.s1{background:var(--court);flex:2}
+  .invbar .seg.s2{background:var(--gold);flex:1}
+  .invbar .seg .amt{font-family:var(--display);font-weight:700;font-size:1.4rem}
+  .invbar .seg .lab{font-size:.82rem;font-weight:600;opacity:.85;margin-top:3px}
+  .invtotal{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+  .invtotal .t{font-family:var(--display);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .invtotal .v{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,7vw,2.1rem);color:var(--gold)}
+
+  /* COSTS */
+  .costlist{display:grid;gap:0;margin-top:8px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .costlist .row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .costlist .row:last-child{border-bottom:0}
+  .costlist .row.total{background:var(--surface)}
+  .costlist .row .n{font-size:.96rem}
+  .costlist .row .n span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+  .costlist .row .v{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .costlist .row.total .v{color:var(--gold);font-size:1.2rem}
+  .nostaff{margin-top:18px;display:inline-flex;align-items:center;gap:10px;background:var(--gold-soft);border:1px solid rgba(236,178,74,.3);color:var(--gold);padding:9px 16px;border-radius:999px;font-family:var(--display);font-weight:600;font-size:.9rem}
+
+  /* CHART */
+  .chart-wrap{margin-top:32px}
+  .chart{display:flex;align-items:flex-end;gap:18px;height:300px;padding:0 6px;border-bottom:1px solid var(--line)}
+  .group{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:10px;height:100%}
+  .bar{width:44px;max-width:14vw;border-radius:8px 8px 0 0;position:relative;height:0;transition:height 1.2s cubic-bezier(.16,1,.3,1)}
+  .bar.fact{background:linear-gradient(var(--surface-2),var(--line))}
+  .bar.neto{background:linear-gradient(180deg,var(--gold),#c98e2e)}
+  .bar .v{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:var(--display);font-weight:600;font-size:.78rem;white-space:nowrap}
+  .bar.neto .v{color:var(--gold)}
+  .xaxis{display:flex;gap:18px;margin-top:14px;padding:0 6px}
+  .xaxis .xl{flex:1;text-align:center}
+  .xaxis .xl .oc{font-family:var(--display);font-weight:600;font-size:1.05rem}
+  .xaxis .xl .t{font-size:.76rem;color:var(--muted);margin-top:2px}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:22px;font-size:.84rem;color:var(--muted)}
+  .chart-legend .d{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+
+  /* TABLE → tarjetas en móvil */
+  .tbl{width:100%;border-collapse:collapse;margin-top:30px;font-variant-numeric:tabular-nums}
+  .tbl th,.tbl td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--line);font-size:.94rem}
+  .tbl th{font-family:var(--display);font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .tbl th:first-child,.tbl td:first-child{text-align:left;color:var(--ink)}
+  .tbl td:first-child{color:var(--muted);font-size:.9rem}
+  .tbl .colbase{background:rgba(236,178,74,.07)}
+  .tbl th.colbase{color:var(--gold)}
+  .tbl tr.hl td{font-family:var(--display);font-weight:600;color:var(--ink);font-size:1rem}
+  .tbl tr.hl td.colbase{color:var(--gold)}
+  .tbl .badge{display:inline-block;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#06201f;background:var(--gold);padding:2px 7px;border-radius:5px;margin-left:7px;vertical-align:middle}
+
+  /* Tarjetas de escenario (solo móvil) */
+  .scn{display:none;margin-top:30px;gap:14px;grid-template-columns:1fr}
+  .scn-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .scn-card.base{border-color:rgba(236,178,74,.45)}
+  .scn-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .scn-head .oc{font-family:var(--display);font-weight:600;font-size:1.4rem}
+  .scn-card.base .scn-head .oc{color:var(--gold)}
+  .scn-head .tag{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .scn-card.base .scn-head .tag{color:#06201f;background:var(--gold);padding:3px 9px;border-radius:6px;font-weight:600}
+  .scn-row{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;font-size:.94rem;border-bottom:1px solid rgba(43,86,88,.5)}
+  .scn-row:last-child{border-bottom:0}
+  .scn-row .l{color:var(--muted)}
+  .scn-row .r{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums}
+  .scn-row.key{background:rgba(236,178,74,.06)}
+  .scn-row.key .r{color:var(--gold);font-size:1.05rem}
+
+  /* TIMELINE */
+  .tl{position:relative;margin-top:32px;padding-left:6px;max-width:760px}
+  .tl::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding:0 0 28px 46px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:7px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg-2);border:2px solid var(--court)}
+  .tl-item.flag::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px var(--gold-soft)}
+  .tl-item .ph{font-family:var(--display);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--court)}
+  .tl-item.flag .ph{color:var(--gold)}
+  .tl-item h3{margin:5px 0 6px}
+  .tl-item p{color:var(--muted);font-size:.94rem}
+
+  /* ASSUMPTIONS / CLOSE */
+  .assump{margin-top:28px;border:1px dashed var(--line);border-radius:12px;padding:20px 22px}
+  .assump h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .assump ul{list-style:none;margin-top:12px;display:grid;gap:8px}
+  .assump li{font-size:.9rem;color:var(--muted);padding-left:20px;position:relative}
+  .assump li::before{content:"›";position:absolute;left:0;color:var(--court)}
+  .disclaimer{font-size:.78rem;color:var(--muted);opacity:.7;margin-top:18px;max-width:74ch}
+  .close{text-align:center}
+  .close h2{font-size:clamp(1.9rem,7vw,3.4rem);max-width:20ch;margin:16px auto 0}
+  .close .cta{display:flex;flex-direction:column;gap:12px;margin-top:30px;align-items:center}
+  .btn{font-family:var(--display);font-weight:600;border-radius:999px;padding:15px 30px;text-decoration:none;font-size:.98rem;display:inline-block;width:100%;max-width:340px;text-align:center}
+  .btn.primary{background:var(--gold);color:#06201f}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+  footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.8rem}
+
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+
+  /* ===== Desktop / tablet ancho ===== */
+  @media(min-width:781px){
+    .wrap{padding:0 28px}
+    section{padding:96px 0}
+    .hero{padding:0}
+    .g3,.feats{grid-template-columns:repeat(3,1fr)}
+    .courts{grid-template-columns:repeat(4,1fr);max-width:none}
+    .court-svg{width:120px;height:74px}
+    .scn{display:none!important}
+    .tbl{display:table}
+  }
+
+  /* ===== Móvil ===== */
+  @media(max-width:780px){
+    .feat.span2{grid-column:span 1}
+    .invbar{flex-direction:column}
+    /* Oculta la tabla, muestra tarjetas */
+    .tbl-scroll{display:none}
+    .scn{display:grid}
+  }
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bar{transition:none}}
+  @media print{body{background:#fff;color:#0A2527}.scrollcue,.hero-glow{display:none}section{padding:28px 0;page-break-inside:avoid}.card,.feat,.tl-item{break-inside:avoid}.scn{display:none!important}.tbl-scroll{display:block!important}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <svg class="hero-court" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#43C5B0" stroke-width="2">
+      <rect x="170" y="90" width="660" height="420"/><line x1="170" y1="300" x2="830" y2="300"/>
+      <line x1="500" y1="90" x2="500" y2="510"/><rect x="170" y="190" width="660" height="220"/>
+      <line x1="300" y1="190" x2="300" y2="410"/><line x1="700" y1="190" x2="700" y2="410"/>
+    </g>
+  </svg>
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Oportunidad de inversión · Pádel</div>
+    <h1 class="rv">Un centro de pádel<br><span class="gold">100% automatizado.</span></h1>
+    <p class="sub rv">Trasladamos 2 pistas a una nueva nave e instalamos 2 más: 4 pistas premium operando 24/7, sin personal, gestionadas íntegramente por app. Tecnología DREPLAY y acústica de reverberación cero. Una inversión de 150.000&nbsp;€ con recuperación desde 8 meses.</p>
+    <div class="hero-meta">
+      <div class="item rv"><div class="k">4 pistas</div><div class="l">Nueva nave · 24/7</div></div>
+      <div class="item rv"><div class="k">150 K€</div><div class="l">Inversión total</div></div>
+      <div class="item rv"><div class="k g">8–18 meses</div><div class="l">Recuperación</div></div>
+    </div>
+  </div>
+  <div class="scrollcue">Desliza<span></span></div>
+</header>
+
+<!-- OPERACIÓN -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">01 · La operación</div>
+    <h2 class="rv">Trasladar dos pistas,<br>instalar dos nuevas.</h2>
+    <p class="lead rv">Movemos las 2 pistas actuales a una nave de mayor capacidad donde caben 2 adicionales. El resultado es un centro nuevo de 4 pistas, diseñado desde cero para operar solo.</p>
+    <div class="arrowflow rv">
+      <b>2 pistas hoy</b><span class="ar">→</span><span>nueva nave · +2 pistas</span><span class="ar">→</span><b class="gold">4 pistas premium 24/7</b>
+    </div>
+    <div class="courts rv">
+      <svg class="court-svg" viewBox="0 0 100 64"><rect x="2" y="2" width="96" height="60" rx="4" fill="#15464A" stroke="#43C5B0" stroke-width="2"/><line x1="2" y1="32" x2="98" y2="32" stroke="#43C5B0" stroke-width="1.5"/><line x1="50" y1="2" x2="50" y2="62" stroke="#43C5B0" stroke-width="1.5"/><text x="50" y="55" fill="#43C5B0" font-size="8" font-family="sans-serif" text-anchor="middle">trasladada</text></svg>
+      <svg class="court-svg" viewBox="0 0 100 64"><rect x="2" y="2" width="96" height="60" rx="4" fill="#15464A" stroke="#43C5B0" stroke-width="2"/><line x1="2" y1="32" x2="98" y2="32" stroke="#43C5B0" stroke-width="1.5"/><line x1="50" y1="2" x2="50" y2="62" stroke="#43C5B0" stroke-width="1.5"/><text x="50" y="55" fill="#43C5B0" font-size="8" font-family="sans-serif" text-anchor="middle">trasladada</text></svg>
+      <svg class="court-svg" viewBox="0 0 100 64"><rect x="2" y="2" width="96" height="60" rx="4" fill="rgba(236,178,74,.12)" stroke="#ECB24A" stroke-width="2"/><line x1="2" y1="32" x2="98" y2="32" stroke="#ECB24A" stroke-width="1.5"/><line x1="50" y1="2" x2="50" y2="62" stroke="#ECB24A" stroke-width="1.5"/><text x="50" y="55" fill="#ECB24A" font-size="8" font-family="sans-serif" text-anchor="middle">nueva</text></svg>
+      <svg class="court-svg" viewBox="0 0 100 64"><rect x="2" y="2" width="96" height="60" rx="4" fill="rgba(236,178,74,.12)" stroke="#ECB24A" stroke-width="2"/><line x1="2" y1="32" x2="98" y2="32" stroke="#ECB24A" stroke-width="1.5"/><line x1="50" y1="2" x2="50" y2="62" stroke="#ECB24A" stroke-width="1.5"/><text x="50" y="55" fill="#ECB24A" font-size="8" font-family="sans-serif" text-anchor="middle">nueva</text></svg>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAL -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow rv">02 · Qué lo hace diferente</div>
+    <h2 class="rv">Tecnología que cobra sola<br>y juega mejor.</h2>
+    <p class="lead rv">Cada elemento del centro cumple una función económica: eliminar costes de personal, maximizar las horas vendibles y justificar una experiencia premium.</p>
+    <div class="feats">
+      <div class="feat rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div>
+        <h3>Autogestión por app</h3>
+        <p>Reservas y pagos desde la app ya montada. Sin recepción ni personal en pista.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Acceso por código + videovigilancia</h3>
+        <p>Entrada autónoma con código y seguridad 24 h. Control total sin presencia física.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Apertura 24/7 · 365 días</h3>
+        <p>Disponibilidad total: cada hora del año es una franja potencialmente vendible.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9v6"/><path d="M8 5v14"/><path d="M12 8v8"/><path d="M16 6v12"/><path d="M20 10v4"/></svg></div>
+        <h3>Acústica de reverberación cero</h3>
+        <p>Telones de cubrimiento en toda la estructura: confort de juego de nivel superior.</p>
+      </div>
+      <div class="feat span2 rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="10,8.5 16,12 10,15.5"/></svg></div>
+        <h3>Sistema DREPLAY en cada pista</h3>
+        <p>Marcador y repetidor de jugadas que se envía automáticamente a los dispositivos vinculados a cada reserva. Diferenciación real frente a la competencia y motor de fidelización y recurrencia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVERSIÓN -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">03 · La inversión</div>
+    <h2 class="rv">150.000 € para abrir<br>funcionando desde el día uno.</h2>
+    <p class="lead rv">Cubre el traslado e instalación de las pistas y la adecuación completa de la nueva nave hasta su apertura.</p>
+    <div style="margin-top:36px">
+      <div class="invbar rv">
+        <div class="seg s1"><div class="amt tnum">100.000 €</div><div class="lab">Traslado de 2 pistas + instalación de 2 nuevas</div></div>
+        <div class="seg s2"><div class="amt tnum">50.000 €</div><div class="lab">Obra y adecuación de la nave</div></div>
+      </div>
+      <div class="invtotal rv"><span class="t">Inversión total</span><span class="v tnum">150.000 €</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COSTES -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow rv">04 · Estructura de costes</div>
+    <h2 class="rv">Costes fijos mínimos,<br>cero nómina.</h2>
+    <p class="lead rv">Al operar sin personal, los gastos recurrentes se reducen a la nave y los suministros. Esto es lo que sostiene el margen del proyecto.</p>
+    <div class="costlist rv" style="max-width:620px">
+      <div class="row"><div class="n">Alquiler de la nueva nave</div><div class="v tnum">2.200 €/mes</div></div>
+      <div class="row"><div class="n">Limpieza</div><div class="v tnum">700 €/mes</div></div>
+      <div class="row"><div class="n">Luz, agua y suministros</div><div class="v tnum">800 €/mes</div></div>
+      <div class="row total"><div class="n">Coste fijo mensual<span>44.400 € anuales</span></div><div class="v tnum">3.700 €/mes</div></div>
+    </div>
+    <div class="nostaff rv">✓ Sin coste de personal gracias a la autogestión por app</div>
+  </div>
+</section>
+
+<!-- RENTABILIDAD -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">05 · Rentabilidad · 3 escenarios</div>
+    <h2 class="rv">La misma instalación,<br>según cómo se llene.</h2>
+    <p class="lead rv">Modelamos la facturación a partir de la ocupación de las franjas reservables, mantenemos los costes fijos y obtenemos el resultado operativo y la recuperación de la inversión en cada escenario.</p>
+
+    <div class="chart-wrap rv">
+      <div class="chart" id="chart">
+        <div class="group">
+          <div class="bar fact" data-h="53"><span class="v tnum">146 K€</span></div>
+          <div class="bar neto" data-h="37"><span class="v tnum">102 K€</span></div>
+        </div>
+        <div class="group">
+          <div class="bar fact" data-h="80"><span class="v tnum">219 K€</span></div>
+          <div class="bar neto" data-h="64"><span class="v tnum">175 K€</span></div>
+        </div>
+        <div class="group">
+          <div class="bar fact" data-h="100"><span class="v tnum">274 K€</span></div>
+          <div class="bar neto" data-h="84"><span class="v tnum">229 K€</span></div>
+        </div>
+      </div>
+      <div class="xaxis">
+        <div class="xl"><div class="oc">40%</div><div class="t">Conservador</div></div>
+        <div class="xl"><div class="oc gold">60%</div><div class="t">Objetivo</div></div>
+        <div class="xl"><div class="oc">75%</div><div class="t">Optimista</div></div>
+      </div>
+      <div class="chart-legend">
+        <span><span class="d" style="background:var(--surface-2)"></span>Facturación anual</span>
+        <span><span class="d" style="background:var(--gold)"></span>Resultado operativo</span>
+      </div>
+    </div>
+
+    <!-- Tabla (tablet/desktop) -->
+    <div class="tbl-scroll rv">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Ocupación 40%</th>
+            <th class="colbase">Ocupación 60%<span class="badge">Objetivo</span></th>
+            <th>Ocupación 75%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Reservas al año</td><td>5.840</td><td class="colbase">8.760</td><td>10.950</td></tr>
+          <tr><td>Facturación anual</td><td>146.000 €</td><td class="colbase">219.000 €</td><td>273.750 €</td></tr>
+          <tr><td>Costes fijos</td><td>−44.400 €</td><td class="colbase">−44.400 €</td><td>−44.400 €</td></tr>
+          <tr class="hl"><td>Resultado operativo</td><td>101.600 €</td><td class="colbase">174.600 €</td><td>229.350 €</td></tr>
+          <tr><td>Margen operativo</td><td>70%</td><td class="colbase">80%</td><td>84%</td></tr>
+          <tr class="hl"><td>Recuperación de los 150 K€</td><td>~18 meses</td><td class="colbase">~10 meses</td><td>~8 meses</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tarjetas de escenario (móvil) -->
+    <div class="scn rv">
+      <div class="scn-card">
+        <div class="scn-head"><span class="oc">40%</span><span class="tag">Conservador</span></div>
+        <div class="scn-row"><span class="l">Reservas al año</span><span class="r tnum">5.840</span></div>
+        <div class="scn-row"><span class="l">Facturación anual</span><span class="r tnum">146.000 €</span></div>
+        <div class="scn-row"><span class="l">Costes fijos</span><span class="r tnum">−44.400 €</span></div>
+        <div class="scn-row key"><span class="l">Resultado operativo</span><span class="r tnum">101.600 €</span></div>
+        <div class="scn-row"><span class="l">Margen operativo</span><span class="r tnum">70%</span></div>
+        <div class="scn-row key"><span class="l">Recuperación 150 K€</span><span class="r tnum">~18 meses</span></div>
+      </div>
+      <div class="scn-card base">
+        <div class="scn-head"><span class="oc">60%</span><span class="tag">Objetivo</span></div>
+        <div class="scn-row"><span class="l">Reservas al año</span><span class="r tnum">8.760</span></div>
+        <div class="scn-row"><span class="l">Facturación anual</span><span class="r tnum">219.000 €</span></div>
+        <div class="scn-row"><span class="l">Costes fijos</span><span class="r tnum">−44.400 €</span></div>
+        <div class="scn-row key"><span class="l">Resultado operativo</span><span class="r tnum">174.600 €</span></div>
+        <div class="scn-row"><span class="l">Margen operativo</span><span class="r tnum">80%</span></div>
+        <div class="scn-row key"><span class="l">Recuperación 150 K€</span><span class="r tnum">~10 meses</span></div>
+      </div>
+      <div class="scn-card">
+        <div class="scn-head"><span class="oc">75%</span><span class="tag">Optimista</span></div>
+        <div class="scn-row"><span class="l">Reservas al año</span><span class="r tnum">10.950</span></div>
+        <div class="scn-row"><span class="l">Facturación anual</span><span class="r tnum">273.750 €</span></div>
+        <div class="scn-row"><span class="l">Costes fijos</span><span class="r tnum">−44.400 €</span></div>
+        <div class="scn-row key"><span class="l">Resultado operativo</span><span class="r tnum">229.350 €</span></div>
+        <div class="scn-row"><span class="l">Margen operativo</span><span class="r tnum">84%</span></div>
+        <div class="scn-row key"><span class="l">Recuperación 150 K€</span><span class="r tnum">~8 meses</span></div>
+      </div>
+    </div>
+
+    <div class="assump rv">
+      <h3>Supuestos del modelo</h3>
+      <ul>
+        <li>Tarifa de 25 € por reserva de 1,5 h y por pista.</li>
+        <li>Las pistas están disponibles 24/7. El modelo es conservador: calcula sobre 10 franjas de demanda real por pista y día (~15 h); las franjas de madrugada son recorrido adicional no contabilizado.</li>
+        <li>Capacidad anual: 4 pistas × 10 franjas × 365 días = 14.600 reservas. La ocupación se aplica sobre esa base.</li>
+        <li>Resultado operativo antes de comisiones de pago de la app, licencia DREPLAY, mantenimiento, amortización e impuestos: añadir al disponer de esos importes.</li>
+      </ul>
+    </div>
+    <p class="disclaimer">Cifras estimadas con fines de presentación; no constituyen una garantía de resultados ni asesoramiento financiero. Conviene validarlas con los datos contables reales antes de cerrar cualquier acuerdo.</p>
+  </div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow rv">06 · Hoja de ruta</div>
+    <h2 class="rv">Del acuerdo a la apertura.</h2>
+    <div class="tl">
+      <div class="tl-item rv"><div class="ph">Fase 1</div><h3>Cierre de inversión y nave</h3><p>Formalización del acuerdo y firma de la nueva nave.</p></div>
+      <div class="tl-item rv"><div class="ph">Fase 2</div><h3>Obra y adecuación</h3><p>Reforma de la nave, telones de reverberación cero y cableado para DREPLAY y videovigilancia (≈ 50.000 €).</p></div>
+      <div class="tl-item rv"><div class="ph">Fase 3</div><h3>Traslado e instalación de pistas</h3><p>Movimiento de las 2 pistas y montaje de las 2 nuevas, con sistema DREPLAY (≈ 100.000 €).</p></div>
+      <div class="tl-item flag rv"><div class="ph">Día 1</div><h3>Apertura 24/7</h3><p>4 pistas operativas, app de reservas y pagos activa, generando ingresos desde la primera reserva.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="close">
+  <div class="wrap">
+    <div class="eyebrow rv" style="justify-content:center">La oportunidad</div>
+    <h2 class="rv">Un negocio que se opera solo y se recupera en meses.</h2>
+    <div class="cta rv">
+      <a class="btn primary" href="#">Hablemos de la operación</a>
+      <a class="btn ghost" href="#">[nombre · teléfono · email]</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Presentación para inversores · [Nombre del centro] · Cifras estimadas y editables</div></footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.16});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const chart=document.getElementById('chart');
+  const bio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.bar').forEach(b=>{b.style.height=b.dataset.h+'%';});bio.unobserve(e.target);}});},{threshold:.35});
+  if(chart)bio.observe(chart);
+</script>
+</body>
+</html>
